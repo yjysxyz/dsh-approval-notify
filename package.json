@@ -17,8 +17,10 @@
     "cordis.patch.yml",
     "setup.ps1",
     "test-toast.ps1",
-    "README.md"
+    "README.md",
+    "LICENSE"
   ],
+  "license": "MIT",
   "dsh": {
     "bundle": {
       "patch": "./cordis.patch.yml"

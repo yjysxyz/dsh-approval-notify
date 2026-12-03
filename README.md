@@ -195,3 +195,7 @@ git push -u origin main
 | 点「同意」后挂住 | 3098 是否有监听、日志里 `callback ... known=false`（旧实例占着端口） |
 | 「回到界面」没反应 | 日志 `vbs focus: rc=`：`2` = 没找到主窗口，`1` = 前台锁未解开，`0` = 成功 |
 | 插件加载失败 | 检查 `@deepseek-ai/schemastery` 能否从插件目录解析（`link:` 安装通常交给 profile 共享依赖） |
+
+## 许可证
+
+MIT，见 [LICENSE](LICENSE)。
