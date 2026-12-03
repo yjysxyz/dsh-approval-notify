@@ -1,0 +1,27 @@
+{
+  "name": "dsh-approval-notify",
+  "version": "0.2.0",
+  "private": true,
+  "description": "Windows 右下角原生 toast 审批：应用在后台时弹出带「同意 / 拒绝」按钮的通知，可直接在弹窗上完成审批。",
+  "type": "module",
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "toast.ps1",
+    "focus.ps1",
+    "approve-handler.vbs",
+    "cordis.patch.yml",
+    "setup.ps1",
+    "test-toast.ps1",
+    "README.md"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}
