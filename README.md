@@ -1,4 +1,6 @@
-# dsh-approval-notify
+# dsh-approval-buttons
+
+> 包名 `dsh-approval-buttons`，GitHub 仓库沿用早期名字 `dsh-approval-notify`。本包**未发布到 npm**，用 GitHub 地址或本地目录安装。
 
 在**桌面版**里，当应用退到后台（最小化 / 被其他窗口盖住）时：
 
@@ -79,13 +81,14 @@ powershell -NoProfile -ExecutionPolicy Bypass -File "D:\DeepSeek harness\plugins
 
 ### 2. 安装插件（推荐：插件管理器）
 
-**插件 → 添加插件**，输入本地目录路径：
+**插件 → 添加插件**，两种写法：
 
-```
-D:\DeepSeek harness\plugins\dsh-approval-notify
-```
+- **GitHub 地址**：`https://github.com/yjysxyz/dsh-approval-notify`（换机时推荐）
+- **本地目录**：`D:\DeepSeek harness\plugins\dsh-approval-notify`
 
-安装后它以 `link:` 方式接入 profile（`profiles\desktop\node_modules\dsh-approval-notify` 是指向本目录的 junction），所以**改源码即时生效**，不用重装；代价是这个目录不能挪位置。
+用本地目录安装时以 `link:` 方式接入 profile（`profiles\desktop\node_modules\dsh-approval-buttons` 是指向本目录的 junction），改源码即时生效；用 GitHub 地址则是复制安装，改完要重装。
+
+> 包名 `dsh-approval-buttons` **未发布到 npm**：npm 上已有一个同名的 `dsh-approval-notify`，但它出自他人、是另一个插件，按那个名字安装会装错东西，所以这里坚持用 GitHub 地址。
 
 装完在「插件」列表里可见，可停用 / 启用 / 卸载。
 
@@ -103,11 +106,8 @@ D:\DeepSeek harness\plugins\dsh-approval-notify
 
    它会按当前机器重新注册 AUMID、协议和激活器——这些是机器级状态，不随仓库走。
 
-2. **安装**：插件 → 添加插件，可以填三种之一：
-
-   - GitHub 仓库地址，如 `https://github.com/yjysxyz/dsh-approval-notify`
-   - 包名（若发布到 npm）
-   - 本地目录路径（克隆下来的目录）
+2. **安装**：插件 → 添加插件，填 GitHub 地址
+   `https://github.com/yjysxyz/dsh-approval-notify`（或本地目录）。
 
    装完重启桌面版。
 

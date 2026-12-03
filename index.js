@@ -156,15 +156,31 @@ function apply(ctx, config) {
 			res.end("ok");
 		}
 	});
-	server.listen(port, "127.0.0.1", () => {
-		ctx.logger?.info?.(`approval-notify: 回调端点 127.0.0.1:${port}`);
-	});
+	// 端口可能在插件热替换时被上一个实例短暂占用（EADDRINUSE），
+	// 所以监听失败不是致命错误：退避重试几次，直到旧实例真正关闭。
+	let listenRetries = 0;
+	const MAX_LISTEN_RETRIES = 6;
+	function startListening() {
+		server.listen(port, "127.0.0.1", () => {
+			ctx.logger?.info?.(`approval-notify: 回调端点 127.0.0.1:${port}`);
+		});
+	}
+	startListening();
 	server.on("error", (error) => {
+		if (error?.code === "EADDRINUSE" && listenRetries < MAX_LISTEN_RETRIES) {
+			listenRetries += 1;
+			log(`listen busy, retry ${listenRetries}/${MAX_LISTEN_RETRIES}`);
+			setTimeout(startListening, 500 * listenRetries);
+			return;
+		}
 		ctx.logger?.warn?.(`approval-notify: 端口监听失败: ${String(error)}`);
 		log(`listen failed: ${String(error)}`);
 	});
 	ctx.on("dispose", () => {
-		try { server.close(); } catch { /* 已关闭 */ }
+		try {
+			server.close();
+			server.closeAllConnections?.();
+		} catch { /* 已关闭 */ }
 	});
 
 	/**

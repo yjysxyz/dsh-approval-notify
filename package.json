@@ -1,8 +1,7 @@
 {
-  "name": "dsh-approval-notify",
+  "name": "dsh-approval-buttons",
   "version": "0.2.0",
-  "private": true,
-  "description": "Windows 右下角原生 toast 审批：应用在后台时弹出带「同意 / 拒绝」按钮的通知，可直接在弹窗上完成审批。",
+  "description": "DeepSeek Harness 桌面版插件：应用在后台时用 Windows 原生通知弹出审批，通知上带「同意 / 拒绝」按钮，可直接在通知上完成审批；任务结束通知带「回到界面」。",
   "type": "module",
   "main": "index.js",
   "exports": {
@@ -20,7 +19,30 @@
     "README.md",
     "LICENSE"
   ],
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "windows",
+    "toast",
+    "notification",
+    "approval"
+  ],
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/yjysxyz/dsh-approval-notify.git"
+  },
+  "homepage": "https://github.com/yjysxyz/dsh-approval-notify#readme",
+  "bugs": {
+    "url": "https://github.com/yjysxyz/dsh-approval-notify/issues"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@deepseek-ai/schemastery": "^3.19.0"
+  },
   "dsh": {
     "bundle": {
       "patch": "./cordis.patch.yml"

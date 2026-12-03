@@ -1,9 +1,9 @@
-# dsh-approval-notify 的 bundle 层：把 Host 插件作为一行插入组合树。
+# dsh-approval-buttons 的 bundle 层：把 Host 插件作为一行插入组合树。
 #
-# 入口点是本插件时，dsh 的 Plugin Manager 会读这个文件来决定插什么行。
-# 直接改 profile 的 cordis.patch.yml（见 setup.ps1）时不需要它。
+# 以插件方式安装时（插件管理器 / npm 包名 / GitHub 地址），dsh 会读这个文件
+# 决定插什么行。name 必须与 package.json 的包名一致，否则模块解析不到。
 - insert:
     - id: approval-notify
-      name: 'dsh-approval-notify'
+      name: 'dsh-approval-buttons'
       config:
         listenPort: 3098
