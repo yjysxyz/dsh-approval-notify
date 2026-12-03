@@ -105,7 +105,7 @@ D:\DeepSeek harness\plugins\dsh-approval-notify
 
 2. **安装**：插件 → 添加插件，可以填三种之一：
 
-   - GitHub 仓库地址，如 `https://github.com/<你>/dsh-approval-notify`
+   - GitHub 仓库地址，如 `https://github.com/yjysxyz/dsh-approval-notify`
    - 包名（若发布到 npm）
    - 本地目录路径（克隆下来的目录）
 
@@ -118,7 +118,7 @@ D:\DeepSeek harness\plugins\dsh-approval-notify
 仓库根目录就是包根（`package.json` + `cordis.patch.yml`），直接推上去即可：
 
 ```powershell
-git remote add origin https://github.com/<你>/dsh-approval-notify.git
+git remote add origin https://github.com/yjysxyz/dsh-approval-notify.git
 git branch -M main
 git push -u origin main
 ```
